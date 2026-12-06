@@ -781,6 +781,40 @@
   .wc-btn:hover{color:var(--gold); background:var(--surface-2);}
   .wc-stats{display:flex; flex-wrap:wrap; gap:3px 10px; font-size:10.5px; font-family:'JetBrains Mono',monospace;}
   .wc-stats .wr-quality, .wc-stats .wr-pnl{display:inline; margin:0; font-size:10.5px;}
+  .watch-chip.wc-card{min-width:250px; gap:8px; align-items:stretch;}
+  .watch-chip.wc-card .ss{align-self:stretch;}
+  .watch-chip.wc-card .wc-stats{justify-content:flex-start;}
+  .ss{display:flex; align-items:center; gap:12px; padding:8px 10px; background:var(--surface-2); border:1px solid var(--line); border-radius:10px; --c:var(--gold);}
+  .ss-good{--c:var(--up);} .ss-mid{--c:var(--gold);} .ss-low{--c:var(--down);}
+  .ss-ring{flex:none; width:52px; height:52px; border-radius:50%; position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; background:conic-gradient(var(--c) calc(var(--p) * 1%), var(--line) 0); box-shadow:0 0 0 1px var(--line);}
+  .ss-ring::before{content:""; position:absolute; inset:5px; border-radius:50%; background:var(--surface);}
+  .ss-ring b, .ss-ring small{position:relative; line-height:1;}
+  .ss-ring b{font-family:'Space Grotesk',sans-serif; font-size:17px; color:var(--c);}
+  .ss-ring small{font-size:8px; color:var(--ink-dim); margin-top:1px;}
+  .ss-meta{flex:1; min-width:0; display:flex; flex-direction:column; gap:5px;}
+  .ss-lab{display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:10.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--ink-dim); font-family:'Space Grotesk',sans-serif;}
+  .ss-lab em{font-style:normal; font-weight:700; letter-spacing:.02em; text-transform:none; font-size:12px; color:var(--c);}
+  .ss-bars{display:grid; grid-template-columns:1fr 1fr; gap:3px 10px;}
+  .ss-b{display:flex; flex-direction:column; gap:2px; font-size:9.5px; color:var(--ink-dim); font-family:'Space Grotesk',sans-serif;}
+  .ss-b div{height:4px; border-radius:2px; background:var(--line); overflow:hidden;}
+  .ss-b i{display:block; height:100%; background:var(--c); border-radius:2px;}
+  .ssm{display:inline-flex; align-items:center; gap:7px; --c:var(--gold); margin-right:8px; vertical-align:middle;}
+  .ssm.ss-good{--c:var(--up);} .ssm.ss-mid{--c:var(--gold);} .ssm.ss-low{--c:var(--down);}
+  .ssm-ring{width:30px; height:30px; border-radius:50%; position:relative; display:inline-flex; align-items:center; justify-content:center; background:conic-gradient(var(--c) calc(var(--p) * 1%), var(--line) 0); flex:none;}
+  .ssm-ring::before{content:""; position:absolute; inset:3px; border-radius:50%; background:var(--surface);}
+  .ssm-ring b{position:relative; font-family:'Space Grotesk',sans-serif; font-size:11px; color:var(--c); line-height:1;}
+  .ssm-t{font-size:11px; color:var(--ink-dim); font-family:'Space Grotesk',sans-serif;}
+  .ssm-t em{font-style:normal; font-weight:700; color:var(--c);}
+  .wd .ss{background:var(--surface-2);}
+  .pk-actions{display:flex; gap:6px; flex-wrap:wrap;}
+  .pk-act{background:var(--surface-2); border:1px solid var(--line); color:var(--ink); border-radius:7px; padding:5px 10px; font-size:11.5px; cursor:pointer; text-decoration:none; font-family:inherit; text-transform:none; letter-spacing:0; font-weight:600; min-height:30px; display:inline-flex; align-items:center;}
+  .pk-act:hover{border-color:var(--gold); color:var(--gold);}
+  .pk-act.on{background:var(--gold); border-color:var(--gold); color:var(--on-gold);}
+  .wl-view{display:flex; gap:14px; align-items:center; flex-wrap:wrap; margin:0 0 10px; font-size:12px; color:var(--ink-dim);}
+  .wl-view select{background:var(--surface-2); border:1px solid var(--line); color:var(--ink); border-radius:6px; padding:6px 9px; font-size:12px; min-height:32px;}
+  .wl-view label{display:inline-flex; gap:6px; align-items:center; cursor:pointer;}
+  .wh-stale{margin:0 0 12px; padding:9px 14px; border-radius:8px; background:rgba(255,176,32,.12); border:1px solid var(--gold); color:var(--ink); font-size:12.5px;}
+  .wh-stale[hidden]{display:none;}
   .wc-s.wc-dim{color:var(--ink-dim);}
   .wc-s.wc-hot{color:#ffd600;}
   .wallet-row.profit-highlight{
@@ -1237,6 +1271,8 @@ tr.wh-sub td:first-child{padding-left:18px;}
 
   <div class="wh-kpis" id="whaleKpis"></div>
 
+  <div class="wh-stale" id="whaleStale" hidden></div>
+
   <div class="wl-card wh-bar" id="whaleBar">
   <div class="wh-sports" id="whaleSportChips"></div>
   <div class="wh-sports" id="whaleLeagueChips"></div>
@@ -1350,6 +1386,13 @@ tr.wh-sub td:first-child{padding-left:18px;}
         </label>
         <button class="alert-toggle" id="watchAlertToggleBtn" title="Poll les trades taker des wallets suivis et notifie (son + toast + notif navigateur) dès qu'ils prennent une nouvelle position, pour copier en quasi temps réel.">🔔 Alertes copie : OFF</button>
       </div>
+    </div>
+    <div class="wl-view" id="watchView">
+      <label>Trier par
+        <select id="watchSort"><option value="recent">Ajout récent</option><option value="score">Smart score</option><option value="pnl">Gain 30 j</option><option value="last">Dernier trade</option></select>
+      </label>
+      <label><input type="checkbox" id="watchHideWeak"> Masquer les wallets « Fragile »</label>
+      <span id="watchViewInfo"></span>
     </div>
     <div class="watchlist-list" id="watchlistList">
       <span class="watchlist-empty">Épingle des wallets ⭐ depuis la liste des wallets d'un marché (bouton 👥), ou ajoute une adresse directement ci-dessus, pour les suivre ici et être alerté de leurs nouveaux trades.</span>
@@ -1841,6 +1884,22 @@ function fmtCents(p){
   return Math.round(c) + '¢';
 }
 
+// ---- Cache durable (IndexedDB) : dernières données utiles quand l'API est lente ou en panne ----
+const pcCache = (()=>{
+  let dbp = null;
+  const open = () => dbp || (dbp = new Promise((res, rej)=>{
+    try{
+      const r = indexedDB.open('pc_cache_v1', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('kv');
+      r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+    }catch(e){ rej(e); }
+  }));
+  return {
+    async get(k){ try{ const db = await open(); return await new Promise((res)=>{ const q = db.transaction('kv').objectStore('kv').get(k); q.onsuccess = ()=>res(q.result); q.onerror = ()=>res(undefined); }); }catch(e){ return undefined; } },
+    async set(k, v){ try{ const db = await open(); await new Promise((res)=>{ const t = db.transaction('kv','readwrite'); t.objectStore('kv').put(v, k); t.oncomplete = ()=>res(); t.onerror = ()=>res(); }); }catch(e){} },
+  };
+})();
+const hhmm = ts => new Date(ts).toLocaleTimeString('fr-FR', { hour:'2-digit', minute:'2-digit' });
 async function loadMarkets(){
   const body = document.getElementById('marketBody');
   body.innerHTML = '<tr><td colspan="10"><div class="loading">Chargement des marchés…</div></td></tr>';
@@ -1890,8 +1949,16 @@ async function loadMarkets(){
     });
     document.getElementById('marketCount').textContent = marketsCache.length + ' marchés';
     markPanelOk('markets');
+    pcCache.set('markets|' + currentFilter + '|' + currentCategory, { ts: Date.now(), data: filtered });
   }catch(e){
-    body.innerHTML = '<tr><td colspan="10"><div class="err">Impossible de charger les marchés (API indisponible ou CORS). Réessaie avec Rafraîchir.</div></td></tr>';
+    const cached = await pcCache.get('markets|' + currentFilter + '|' + currentCategory);
+    if(cached && Array.isArray(cached.data) && cached.data.length){
+      marketsCache = cached.data;
+      renderMarkets();
+      document.getElementById('marketCount').textContent = marketsCache.length + ' marchés · données de ' + hhmm(cached.ts) + ' (API indisponible)';
+    } else {
+      body.innerHTML = '<tr><td colspan="10"><div class="err">Impossible de charger les marchés (API indisponible ou CORS). Réessaie avec Rafraîchir.</div></td></tr>';
+    }
     markPanelStale('markets');
   }
   setUpdated();
@@ -3291,7 +3358,7 @@ function renderWhaleSelection(){
       const d = (cur - avg) * 100, good = d >= 0;
       price = `<div class="pk-price"><span>${(avg*100).toFixed(1)}¢</span><i>→</i><b>${(cur*100).toFixed(1)}¢</b><em class="${good?'up':'down'}">${good?'▲ +':'▼ '}${d.toFixed(1)}¢</em></div>`;
     }
-    const q = gp.qualityScore != null ? `<span class="pk-q q-${gp.qualityClass||''}">Qualité ${gp.qualityScore}</span>` : '';
+    const q = smartMiniHtml(gp);
     const pnl = gp.total30d != null ? `<span class="pk-pnl ${gp.total30d>=0?'up':'down'}">${gp.total30d>=0?'+':'−'}${fmtUsd(Math.abs(gp.total30d))} <small>30j</small></span>` : '';
     return `<div class="wh-pick t-${tier}">
       <div class="pk-top"><span class="pk-rank">#${i+1}</span><div class="pk-title">${mkt}</div>
@@ -3300,7 +3367,8 @@ function renderWhaleSelection(){
       ${price}
       <div class="pk-wal">${actAvatar(nm, w.wallet)}<div class="pk-wal-i"><div class="pk-wn"><a class="wlink" href="https://polymarket.com/profile/${w.wallet}" target="_blank" rel="noopener" title="Voir le profil Polymarket">${escapeHtml(nm.length>22 ? shortAddr(w.wallet) : nm)}</a></div><div class="pk-wm">${q}${pnl}</div></div></div>
       <div class="pk-foot"><span>${mi.end ? 'Fin ' + fmtEndDate(mi.end) : ''}</span>${whaleStatusBadge(w.conditionId)}</div>
-      <div class="wh-why">${top}${cons}</div></div>`;
+      <div class="wh-why">${top}${cons}</div>
+      <div class="pk-actions"><button class="pk-act pk-follow ${isWatched(w.wallet)?'on':''}" data-wallet="${w.wallet}" data-name="${escapeHtml(w.name||'')}">${isWatched(w.wallet)?'⭐ Suivi':'☆ Suivre'}</button><button class="pk-act pk-detail" data-cid="${escapeHtml(w.conditionId)}" data-wallet="${w.wallet}" data-out="${escapeHtml(String(w.outcome))}">Détail</button>${w.slug?`<a class="pk-act" href="https://polymarket.com/event/${encodeURIComponent(w.slug)}" target="_blank" rel="noopener">Ouvrir ↗</a>`:''}</div></div>`;
   }).join('');
 }
 
@@ -3390,7 +3458,7 @@ function renderWhales(skipEnd){
         if(gp.qualityScore !== null && gp.qualityScore !== undefined){
           const wr = gp.winRate !== null ? `${Math.round(gp.winRate*100)}% win rate (${gp.totalClosed} soldées)` : 'win rate inconnu';
           const qt = `${wr} · ${gp.distinctTradingDays} jours de trading distincts · actif depuis ${Math.round(gp.ageDays)}j`;
-          q = `<span class="wr-quality q-${gp.qualityClass}" title="${qt}">Qualité ${gp.qualityScore}/100 (${gp.qualityLabel})</span>`;
+          q = smartMiniHtml(gp);
         }
         prof = `<div>${q}<span class="wr-pnl ${cls}" style="font-size:10.5px;">30j : ${approx}${sign}${fmtUsd(gp.total30d)}</span></div>`;
       }
@@ -3439,9 +3507,22 @@ async function loadWhales(){
   try{
     whaleData = await fetchWhaleTrades(document.getElementById('whaleMin').value);
     whaleEndCache.clear(); // re-récupère fin + prix actuels
+    const st = document.getElementById('whaleStale'); if(st) st.hidden = true;
     renderWhales();
     markPanelOk('whales');
+    pcCache.set('whales|' + document.getElementById('whaleMin').value, { ts: Date.now(), data: whaleData });
   }catch(e){
+    if(!whaleData.length){
+      const cached = await pcCache.get('whales|' + document.getElementById('whaleMin').value);
+      if(cached && Array.isArray(cached.data) && cached.data.length){
+        whaleData = cached.data;
+        const st = document.getElementById('whaleStale');
+        if(st){ st.hidden = false; st.textContent = '⚠ API Polymarket indisponible : affichage des derniers paris enregistrés à ' + hhmm(cached.ts) + '. Les prix et les analyses peuvent être périmés.'; }
+        renderWhales();
+        markPanelStale('whales');
+        return;
+      }
+    }
     if(!whaleData.length){
       const last = apiErrLog.find(x=>x.bucket==='data') || apiErrLog[0];
       const detail = last ? `${last.status ? 'HTTP '+last.status : 'erreur réseau'}${last.msg ? ' ('+last.msg+')' : ''} · ${last.bucket} · ${last.path}` : String(e && e.message || e);
@@ -3492,8 +3573,7 @@ function wdOpen(w){
       ['Prix actuel', cur!==undefined ? (cur*100).toFixed(1)+'¢' : '—'],
       ['Fin du marché', mi.end ? fmtEndDate(mi.end) : '—']])}</div>
     ${score}
-    <div class="wd-sec"><h4>Wallet · <a class="wlink" href="https://polymarket.com/profile/${w.wallet}" target="_blank" rel="noopener">${who}</a></h4>${kv([
-      ['Qualité', gp.qualityScore!=null ? `${gp.qualityScore}/100 (${escapeHtml(gp.qualityLabel||'')})` : '…'],
+    <div class="wd-sec"><h4>Wallet · <a class="wlink" href="https://polymarket.com/profile/${w.wallet}" target="_blank" rel="noopener">${who}</a></h4>${gp.qualityScore!=null ? smartScoreHtml(gp) + '<div style="height:10px"></div>' : ''}${kv([
       ['PnL 30j', gp.total30d!=null ? (gp.total30d>=0?'+':'')+fmtUsd(gp.total30d) : '…'],
       ['Win rate', gp.winRate!=null ? `${Math.round(gp.winRate*100)}% (${gp.totalClosed} soldées)` : '—'],
       ['Ancienneté', gp.ageDays!=null ? Math.round(gp.ageDays)+' j' : '—']])}</div>
@@ -3542,6 +3622,20 @@ document.getElementById('whaleViewSeg').addEventListener('click', e=>{
   const g = document.getElementById('whaleGroup'), m = document.getElementById('whaleByMatch');
   g.checked = b.dataset.v !== 'bets'; m.checked = b.dataset.v === 'match';
   renderWhales();
+});
+let watchView = (()=>{ try{ return Object.assign({ sort:'recent', hideWeak:false }, JSON.parse(localStorage.getItem('pc_watch_view_v1')||'{}')); }catch(e){ return { sort:'recent', hideWeak:false }; } })();
+{ const ss = document.getElementById('watchSort'), hw = document.getElementById('watchHideWeak');
+  ss.value = watchView.sort; hw.checked = !!watchView.hideWeak;
+  const save = ()=>{ watchView = { sort: ss.value, hideWeak: hw.checked }; try{ localStorage.setItem('pc_watch_view_v1', JSON.stringify(watchView)); }catch(e){} renderWatchlistBar(); };
+  ss.addEventListener('change', save); hw.addEventListener('change', save); }
+document.getElementById('whaleSelList').addEventListener('click', e=>{
+  const f = e.target.closest('.pk-follow');
+  if(f){ togglePinWallet(f.dataset.wallet, f.dataset.name); renderWhales(true); return; }
+  const d = e.target.closest('.pk-detail');
+  if(d){
+    const w = whaleData.find(x => x.conditionId===d.dataset.cid && x.wallet===d.dataset.wallet && String(x.outcome)===d.dataset.out) || whaleData.find(x => x.conditionId===d.dataset.cid);
+    if(w) wdOpen(w);
+  }
 });
 document.getElementById('whaleBestList').addEventListener('click', e=>{
   const b = e.target.closest('button.wh-bstar'); if(!b) return;
@@ -3774,7 +3868,7 @@ function computeQualityScore({ winRate, totalClosed, avgPositionUsd, distinctTra
   if(score >= 70){ label = 'Solide'; cls = 'good'; }
   else if(score >= QUALITY_MIN_SCORE){ label = 'Correct'; cls = 'mid'; }
   else { label = 'Fragile'; cls = 'low'; }
-  return { score, label, cls };
+  return { score, label, cls, parts: { win: [winPts, 40], size: [sizePts, 20], reg: [regPts, 20], age: [agePts, 20] } };
 }
 
 // PnL global approx sur ~30j + score de qualité du wallet : PnL latent de
@@ -3900,11 +3994,45 @@ function addWalletToWatchlist(wallet, name){
 
 function shortAddr(a){ return a ? `${a.slice(0,6)}…${a.slice(-4)}` : ''; }
 
+// Smart score : anneau coloré + 4 jauges (réussite, taille, régularité, ancienneté)
+function smartMiniHtml(gp){
+  if(!gp || gp.qualityScore === null || gp.qualityScore === undefined) return '';
+  const wr = gp.winRate != null ? `${Math.round(gp.winRate*100)}% win rate (${gp.totalClosed} soldées)` : 'win rate inconnu';
+  const tt = `Smart score ${gp.qualityScore}/100 (${gp.qualityLabel}) · ${wr} · ${gp.distinctTradingDays} jours de trading distincts · actif depuis ${Math.round(gp.ageDays)} j`;
+  return `<span class="ssm ss-${gp.qualityClass}" title="${escapeHtml(tt)}"><span class="ssm-ring" style="--p:${gp.qualityScore}"><b>${gp.qualityScore}</b></span><span class="ssm-t">Smart score <em>${escapeHtml(gp.qualityLabel)}</em></span></span>`;
+}
+function smartScoreHtml(gp){
+  if(gp.qualityScore === null || gp.qualityScore === undefined) return '';
+  let parts = null;
+  try{ parts = computeQualityScore({ winRate: gp.winRate ?? null, totalClosed: gp.totalClosed || 0, avgPositionUsd: gp.avgPositionUsd ?? null, distinctTradingDays: gp.distinctTradingDays || 0, ageDays: gp.ageDays || 0 }).parts; }catch(e){}
+  const lab = { win:'Réussite', size:'Taille', reg:'Régularité', age:'Ancienneté' };
+  const tip = {
+    win: gp.winRate != null ? `${Math.round(gp.winRate*100)}% gagnantes sur ${gp.totalClosed} positions soldées` : 'pas assez de positions soldées',
+    size: gp.avgPositionUsd != null ? `taille moyenne ${fmtUsd(gp.avgPositionUsd)}` : 'taille inconnue',
+    reg: `${gp.distinctTradingDays || 0} jour(s) d'activité récents`,
+    age: `premier trade il y a ${Math.round(gp.ageDays || 0)} j`,
+  };
+  const bars = parts ? Object.keys(lab).map(k=>{
+    const [v, m] = parts[k], pct = Math.round(v/m*100);
+    return `<div class="ss-b" title="${lab[k]} : ${Math.round(v)}/${m} — ${escapeHtml(tip[k])}"><span>${lab[k]}</span><div><i style="width:${pct}%"></i></div></div>`;
+  }).join('') : '';
+  return `<div class="ss ss-${gp.qualityClass}" title="Smart score du wallet : ${gp.qualityScore}/100 (${escapeHtml(gp.qualityLabel)})">
+    <div class="ss-ring" style="--p:${gp.qualityScore}"><b>${gp.qualityScore}</b><small>/100</small></div>
+    <div class="ss-meta"><div class="ss-lab"><span>Smart score</span><em>${escapeHtml(gp.qualityLabel)}</em></div><div class="ss-bars">${bars}</div></div>
+  </div>`;
+}
+
 function renderWatchlistBar(){
   const list = document.getElementById('watchlistList');
   const count = document.getElementById('watchlistCount');
-  const entries = Object.values(watchlist).sort((a,b)=> b.pinnedAt - a.pinnedAt);
-  count.textContent = `(${entries.length})`;
+  const all = Object.values(watchlist);
+  count.textContent = `(${all.length})`;
+  const gpOf = w => { const g = globalPnlCache.get(w.wallet); return (g && !g.loading && !g.error) ? g : null; };
+  let entries = all.slice();
+  if(watchView.hideWeak) entries = entries.filter(w => { const g = gpOf(w); return !(g && g.qualityClass === 'low'); });
+  const keyOf = { recent: w => w.pinnedAt, score: w => { const g = gpOf(w); return g && g.qualityScore != null ? g.qualityScore : -1; }, pnl: w => { const g = gpOf(w); return g ? g.total30d : -Infinity; }, last: w => { const t = watchLastTrade.get(w.wallet); return t && t.ts ? t.ts : 0; } }[watchView.sort] || (w => w.pinnedAt);
+  entries.sort((a,b)=> keyOf(b) - keyOf(a));
+  const info = document.getElementById('watchViewInfo'); if(info) info.textContent = entries.length < all.length ? `${all.length - entries.length} masqué${all.length - entries.length>1?'s':''}` : '';
   if(!entries.length){
     list.innerHTML = '<span class="watchlist-empty">Épingle des wallets ⭐ depuis la liste des wallets d\'un marché (bouton 👥), ou ajoute une adresse directement ci-dessus, pour les suivre ici et être alerté de leurs nouveaux trades.</span>';
     return;
@@ -3921,9 +4049,6 @@ function renderWatchlistBar(){
     } else {
       const sign = gp.total30d >= 0 ? '+' : '';
       const cls = gp.total30d >= 0 ? 'up' : 'down';
-      if(gp.qualityScore !== null && gp.qualityScore !== undefined){
-        stats += `<span class="wr-quality q-${gp.qualityClass} wc-s" title="Score de qualité du wallet">Q ${gp.qualityScore}/100 · ${gp.qualityLabel}</span>`;
-      }
       stats += `<span class="wr-pnl ${cls} wc-s" title="PnL approx. sur 30 jours">30j ${gp.truncated ? '≥ ' : ''}${sign}${fmtUsd(gp.total30d)}</span>`;
     }
     if(lt && lt.ts){
@@ -3943,6 +4068,7 @@ function renderWatchlistBar(){
           <button class="watch-unpin" data-wallet="${w.wallet}" title="Retirer de la watchlist">✕</button>
         </span>
       </div>
+      ${(gp && !gp.loading && !gp.error) ? smartScoreHtml(gp) : ''}
       <div class="wc-stats">${stats}</div>
     </div>`;
   }).join('');
